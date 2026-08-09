@@ -1,0 +1,22 @@
+# إعدادات البناء مثبّتة هنا لا في لوحة التحكم.
+#
+# أول موقع أُنشئ من هذا المستودع نُشر بمجلد خاطئ فردّ 404 على كل شيء. وجود
+# الإعدادات في المستودع يعني أن أي استيراد لاحق يبدأ صحيحًا، ولا يعتمد على
+# اكتشاف تلقائي أو على تذكّر أحدهم لما ضبطه سابقًا.
+#
+# القيم السرّية ليست هنا — تُضاف في Netlify:
+# Site configuration → Environment variables
+#   RESEND_API_KEY · CONTACT_TO · CONTACT_FROM
+
+[build]
+  command = "npm run build"
+  # .next وليس out: الموقع فيه middleware ونقطة API، فهو ليس تصديرًا ثابتًا.
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Next.js Runtime — يُثبّته Netlify تلقائيًا، والتصريح به يمنع الاعتماد
+# على نجاح الاكتشاف التلقائي.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"

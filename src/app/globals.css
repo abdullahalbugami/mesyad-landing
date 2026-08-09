@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+/*
+ * MESYAD REAL ESTATE — design tokens.
+ *
+ * Every colour here was sampled out of the identity PDF rather than eyeballed,
+ * so the site and the printed stationery agree. The identity is essentially two
+ * colours — a single gold on ivory — which is unusually disciplined and worth
+ * protecting: gold is the only accent, and it earns its weight by being rare.
+ *
+ * Rule: components reference tokens, never raw hex.
+ */
+
+@theme {
+  /* ── Gold. #b49143 is the board ground; #b98e39 is the mark. They differ by a
+     colour profile, not by intent, so the board value is the canonical brand
+     gold and the mark is re-tinted to match. */
+  --color-gold: #b49143;
+  --color-gold-bright: #c9a85f;
+  --color-gold-deep: #8d6f31;
+  --color-gold-wash: #efe4cd;
+
+  /* ── Ivory. The stationery ground: warm, never a clinical white. */
+  --color-ivory: #fbf5eb;
+  --color-ivory-card: #fefbf4;
+  --color-ivory-line: #e8dcc6;
+
+  /* ── Night. The identity ships no dark tone, so this one is pulled to the
+     gold's own hue (~40°) and starved of chroma. A neutral black would read
+     cold and blue next to this gold; a warm near-black sits under it. */
+  --color-night: #221a0e;
+  --color-night-deep: #150f07;
+  --color-night-soft: #3a2f1e;
+
+  /* ── Ink for body copy on ivory grounds. */
+  --color-ink: #2b2317;
+  --color-ink-muted: #6f6049;
+
+  /* ── Type. One family, two weights: Black (900) sets every heading, Bold
+     (700) sets everything else. There is no 400 in this family — never reach
+     for a lighter weight utility, it will synthesise and look broken. */
+  --font-display: var(--font-mesyad-display), 'Times New Roman', serif;
+
+  --radius-frame: 1.75rem;
+  --radius-card: 2.25rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* The floating nav overlaps anchor targets; keep headings clear of it. */
+    scroll-padding-top: 7rem;
+  }
+
+  body {
+    background-color: var(--color-ivory);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    /* Bold is this family's "regular". See the type note above. */
+    font-weight: 700;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-weight: 900;
+    line-height: 1.18;
+    /* Arabic display type at large sizes needs the tracking left alone; the
+       Latin cut is tightened separately where it appears. */
+    letter-spacing: 0;
+  }
+
+  ::selection {
+    background-color: var(--color-gold);
+    color: var(--color-ivory);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-gold);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  /*
+   * The eight-point star tessellation carried inside the logo's bars, rebuilt
+   * as a tiling SVG so it can back a whole section without a raster.
+   */
+  .bg-arabesque {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23b49143' stroke-width='1.1'%3E%3Crect x='16.5' y='16.5' width='31' height='31'/%3E%3Crect x='16.5' y='16.5' width='31' height='31' transform='rotate(45 32 32)'/%3E%3Crect x='-15.5' y='-15.5' width='31' height='31'/%3E%3Crect x='-15.5' y='-15.5' width='31' height='31' transform='rotate(45 0 0)'/%3E%3Crect x='48.5' y='-15.5' width='31' height='31'/%3E%3Crect x='48.5' y='-15.5' width='31' height='31' transform='rotate(45 64 0)'/%3E%3Crect x='-15.5' y='48.5' width='31' height='31'/%3E%3Crect x='-15.5' y='48.5' width='31' height='31' transform='rotate(45 0 64)'/%3E%3Crect x='48.5' y='48.5' width='31' height='31'/%3E%3Crect x='48.5' y='48.5' width='31' height='31' transform='rotate(45 64 64)'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 64px 64px;
+  }
+
+  .bg-arabesque-ivory {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23fbf5eb' stroke-width='1.1'%3E%3Crect x='16.5' y='16.5' width='31' height='31'/%3E%3Crect x='16.5' y='16.5' width='31' height='31' transform='rotate(45 32 32)'/%3E%3Crect x='-15.5' y='-15.5' width='31' height='31'/%3E%3Crect x='-15.5' y='-15.5' width='31' height='31' transform='rotate(45 0 0)'/%3E%3Crect x='48.5' y='-15.5' width='31' height='31'/%3E%3Crect x='48.5' y='-15.5' width='31' height='31' transform='rotate(45 64 0)'/%3E%3Crect x='-15.5' y='48.5' width='31' height='31'/%3E%3Crect x='-15.5' y='48.5' width='31' height='31' transform='rotate(45 0 64)'/%3E%3Crect x='48.5' y='48.5' width='31' height='31'/%3E%3Crect x='48.5' y='48.5' width='31' height='31' transform='rotate(45 64 64)'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 64px 64px;
+  }
+
+  /* Latin runs inside an Arabic page want slightly tighter tracking than the
+     Arabic does; `dir` alone cannot express that, so it is opt-in. */
+  .latin {
+    letter-spacing: -0.015em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}

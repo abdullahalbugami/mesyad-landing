@@ -1,0 +1,21 @@
+# Render Blueprint — يلتقطه Render تلقائيًا عند ربط المستودع.
+# القيم السرّية ليست هنا: sync:false يعني أن Render يسألك عنها في الواجهة
+# مرة واحدة، فلا يدخل مفتاح API إلى git أبدًا.
+services:
+  - type: web
+    name: mesyad-landing
+    runtime: node
+    plan: free
+    region: frankfurt # أقرب منطقة لـ Render إلى السعودية
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /ar
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: RESEND_API_KEY
+        sync: false
+      - key: CONTACT_TO
+        sync: false
+      - key: CONTACT_FROM
+        sync: false

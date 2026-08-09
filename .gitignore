@@ -1,0 +1,14 @@
+node_modules
+.next
+out
+
+# Every env file is ignored, then .env.example is allowed back in. The reverse
+# (ignoring only .env*.local) leaves a plain .env or .env.production tracked —
+# which is exactly the file someone pastes an API key into.
+.env
+.env.*
+!.env.example
+
+next-env.d.ts
+tsconfig.tsbuildinfo
+.DS_Store
