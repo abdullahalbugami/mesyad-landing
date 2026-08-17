@@ -39,7 +39,7 @@ export interface Dict {
   about: { heading: string; body: string[] };
   vision: { heading: string; body: string[] };
   services: { heading: string; lead: string; cards: ServiceCard[] };
-  why: { heading: string; lead: string; items: FeatureItem[] };
+  audiences: { heading: string; lead: string; items: FeatureItem[] };
   contact: {
     heading: string;
     lead: string;

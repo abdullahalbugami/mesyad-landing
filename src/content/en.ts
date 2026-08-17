@@ -22,7 +22,7 @@ export const en: Dict = {
     links: [
       { id: 'about', label: 'About' },
       { id: 'services', label: 'Services' },
-      { id: 'why', label: 'Why Mesyad' },
+      { id: 'audiences', label: 'Solutions' },
     ],
     cta: 'Contact us',
     switchTo: 'ع',
@@ -37,74 +37,88 @@ export const en: Dict = {
     scroll: 'See our services',
   },
 
+  // Mirrors the client's Arabic copy — see ar.ts.
   about: {
     heading: 'Who we are',
     body: [
-      'Mesyad Real Estate is a Saudi firm specialising in property management, marketing and real-estate investment. We work with owners and investors to turn a dormant asset into a producing one — through organised management and reporting that needs no interpretation.',
-      'We build the relationship on transparency before numbers: contracts written in plain language, documented expenses, rent collected on time, and replies that do not keep you waiting. That is why clients stay past the first contract.',
+      'Mesyad is a Saudi team offering the real-estate market marketing solutions matched to the nature of the property and what the market needs.',
+      'We work with developers, property owners, investors and brokers, across visual marketing, real-estate marketing and brokerage, and property management.',
+      'We look at a property from an angle beyond simply listing it: how it is presented, who it reaches, and the most fitting route to take it to market.',
+      'At Mesyad we believe successful property marketing begins with understanding the property, then choosing the approach that befits it and serves its opportunity.',
     ],
   },
 
+  // Mirrors the client's Arabic copy — see ar.ts.
   vision: {
-    heading: 'Our vision',
+    heading: 'Our approach',
     body: [
-      'To be the first name a Saudi property owner thinks of when they want a partner who will run their assets to the same standard they would themselves — held to a tighter discipline.',
-      'We invest in systems and in people because property management is a profession of details: one late contract or deferred repair costs more than it appears. Our work follows the direction of the Saudi market and Vision 2030’s push to raise the quality and reliability of the sector.',
+      'At Mesyad we begin by understanding the property and the market around it, then identify the opportunity and the audience best worth targeting, and build a way of presenting it that brings out its value and serves its goals.',
+      'From there we take it to the right buyers, investors and brokers through our channels and our network, measuring results continuously so we sharpen our method and reach the strongest marketing impact we can.',
     ],
   },
 
+  // Mirrors the client's Arabic copy — see ar.ts. Keep the same order.
   services: {
     heading: 'Our services',
-    lead: 'Two core services — and every detail underneath them handled.',
+    lead: 'Three services — and every detail underneath them handled.',
     cards: [
       {
-        title: 'Property management & operating contracts:',
+        title: 'Visual marketing:',
         tags: [
-          'Property management',
-          'Rent collection',
-          'Lease contracts',
-          'Preventive maintenance',
-          'Tenant relations',
-          'Monthly reporting',
-          'Handover & exit',
-          'Insurance',
-          'Regulatory compliance',
+          'Property photography',
+          'Content production',
+          'Brochures & profiles',
+          'Virtual tours',
         ],
         cta: 'Request this service',
       },
       {
-        title: 'Marketing & real-estate investment:',
+        title: 'Property marketing:',
         tags: [
-          'Sales & acquisition',
-          'Property marketing',
-          'Brokerage',
-          'Advisory',
-          'Feasibility studies',
-          'Valuation',
-          'Land & masterplans',
           'Project marketing',
-          'Portfolio management',
+          'Unit & asset marketing',
+          'Marketing strategy',
+          'Campaign management',
+          'Investor & buyer reach',
+          'Brokerage & promotion',
+        ],
+        cta: 'Request this service',
+      },
+      {
+        title: 'Property management:',
+        tags: [
+          'Property administration',
+          'Rent collection',
+          'Tenant relations',
+          'Preventive maintenance',
+          'Periodic reporting',
+          'Operational & regulatory follow-up',
         ],
         cta: 'Request this service',
       },
     ],
   },
 
-  why: {
-    heading: 'Why Mesyad',
-    lead: 'Three things a client feels from the first month:',
+  // Mirrors the client's Arabic copy — see ar.ts. Keep the same order.
+  audiences: {
+    heading: 'Solutions for your need',
+    lead: 'We work with different parties across the real-estate sector, and offer each of them what fits their need.',
     items: [
       {
-        title: 'Full transparency',
-        body: 'One monthly report showing income, expenses and the status of every unit. No vague line items, no year-end surprises.',
+        title: 'Developers',
+        body: 'Marketing projects and units, building their presence, content production and visual marketing.',
       },
       {
-        title: 'Deadlines that hold',
-        body: 'Rent collected on schedule, maintenance closed within an agreed window, and renewals put in front of you well before a contract expires.',
+        title: 'Property owners',
+        body: 'Property management, and marketing properties and units offered for sale or lease.',
       },
       {
-        title: 'Local market depth',
-        body: 'Pricing built on neighbourhood data rather than guesswork — which lifts occupancy and shortens vacancy.',
+        title: 'Investors',
+        body: 'Reaching the right property opportunities, and connecting the investor to available offers.',
+      },
+      {
+        title: 'Brokers',
+        body: 'Collaborating on marketing properties and projects, and exchanging opportunities and deals.',
       },
     ],
   },

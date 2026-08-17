@@ -6,7 +6,7 @@ import { Nav } from '@/components/site/Nav';
 import { Services } from '@/components/site/Services';
 import { SplitSection } from '@/components/site/SplitSection';
 import { WhatsAppFab } from '@/components/site/WhatsAppFab';
-import { Why } from '@/components/site/Why';
+import { Audiences } from '@/components/site/Audiences';
 import { getDict } from '@/content';
 import { isLocale } from '@/content/types';
 
@@ -27,7 +27,7 @@ export default async function LandingPage({ params }: { params: Promise<{ locale
         <SplitSection id="vision" heading={dict.vision.heading} body={dict.vision.body} reverse />
 
         <Services dict={dict} />
-        <Why dict={dict} />
+        <Audiences dict={dict} />
         <Contact dict={dict} locale={locale} />
       </main>
 

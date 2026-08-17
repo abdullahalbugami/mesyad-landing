@@ -11,16 +11,16 @@ import type { Dict } from '@/content/types';
 
 const TILES = Array.from({ length: 9 }, (_, i) => i);
 
-export function Why({ dict }: { dict: Dict }) {
+export function Audiences({ dict }: { dict: Dict }) {
   return (
-    <section id="why" className="relative mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
+    <section id="audiences" className="relative mx-auto max-w-6xl px-5 py-16 md:px-8 md:py-24">
       <div className="grid items-center gap-16 lg:grid-cols-2 lg:gap-12">
         <Reveal className="lg:order-2">
-          <SectionHeading>{dict.why.heading}</SectionHeading>
-          <p className="mt-6 text-base text-ink-muted md:text-lg">{dict.why.lead}</p>
+          <SectionHeading>{dict.audiences.heading}</SectionHeading>
+          <p className="mt-6 text-base text-ink-muted md:text-lg">{dict.audiences.lead}</p>
 
           <ul className="mt-8 space-y-6">
-            {dict.why.items.map((item) => (
+            {dict.audiences.items.map((item) => (
               <li key={item.title} className="border-s-[3px] border-gold/35 ps-5">
                 <h3 className="text-lg text-gold md:text-xl">{item.title}</h3>
                 <p className="mt-2 text-base leading-[1.95] text-ink-muted">{item.body}</p>
