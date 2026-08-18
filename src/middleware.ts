@@ -2,8 +2,13 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { DEFAULT_LOCALE, LOCALES } from '@/content/types';
 
 /*
- * Every page lives under a locale segment, so `/` has nothing to render. Rather
- * than 404, read the browser's preference once and send it somewhere real.
+ * Every page lives under a locale segment, so `/` has nothing to render.
+ *
+ * It always lands on Arabic. Sniffing `accept-language` sounds friendlier, but
+ * the audience is Saudi and plenty of them run their phone in English — that
+ * reading sent local visitors to the English page, which is the wrong first
+ * impression for an Arabic brand. English stays one tap away in the nav, and
+ * `/en` is still a direct, shareable link.
  */
 export function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -13,11 +18,8 @@ export function middleware(request: NextRequest) {
   );
   if (hasLocale) return NextResponse.next();
 
-  const accepted = request.headers.get('accept-language') ?? '';
-  const preferred = accepted.toLowerCase().startsWith('en') ? 'en' : DEFAULT_LOCALE;
-
   const url = request.nextUrl.clone();
-  url.pathname = `/${preferred}${pathname === '/' ? '' : pathname}`;
+  url.pathname = `/${DEFAULT_LOCALE}${pathname === '/' ? '' : pathname}`;
   return NextResponse.redirect(url);
 }
 
