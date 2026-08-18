@@ -2,6 +2,7 @@ import { Arch } from '@/components/ui/Arch';
 import { Button } from '@/components/ui/Button';
 import { Frame } from '@/components/ui/Frame';
 import { Wave } from '@/components/ui/Wave';
+import { media, pick } from '@/content/media';
 import type { Dict } from '@/content/types';
 
 /*
@@ -53,8 +54,10 @@ export function Hero({ dict }: { dict: Dict }) {
         <div className="relative mx-auto aspect-4/5 w-full max-w-[15rem] sm:max-w-xs lg:max-w-md">
           <Arch className="absolute inset-0 size-full" />
           <Frame
-            /* Swap in the hero photograph here, e.g. src="/media/hero.jpg" */
+            {...pick(media.hero, 0)}
             tone="gold"
+            /* The one image above the fold, so it loads eagerly rather than
+               waiting its turn behind the rest of the page. */
             priority
             sizes="(max-width: 1024px) 70vw, 32vw"
             /* An oversized top radius is clamped by the browser to half the

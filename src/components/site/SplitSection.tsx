@@ -4,6 +4,9 @@ import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { cn } from '@/lib/cn';
 
+/** ما تُرجعه `pick` من ملف الصور. */
+type MediaSlot = { src: string; alt: string };
+
 /*
  * Copy on one side, a pair of overlapping frames on the other. Consecutive
  * instances flip via `reverse`, and that alternation is the whole rhythm of the
@@ -16,7 +19,7 @@ type SplitSectionProps = {
   body: string[];
   /** Puts the media on the reading-start side instead of the end. */
   reverse?: boolean;
-  media?: { primary?: string; secondary?: string };
+  media?: { primary?: MediaSlot; secondary?: MediaSlot };
 };
 
 export function SplitSection({ id, heading, body, reverse, media }: SplitSectionProps) {
@@ -45,12 +48,12 @@ export function SplitSection({ id, heading, body, reverse, media }: SplitSection
           <div className="relative pb-[18%]">
             <CornerBrackets on={reverse ? 'tr-bl' : 'tl-br'} className="absolute inset-0" />
             <Frame
-              src={media?.primary}
+              {...media?.primary}
               sizes="(max-width: 1024px) 90vw, 44vw"
               className={cn('aspect-5/4 w-[88%]', reverse ? 'me-auto' : 'ms-auto')}
             />
             <Frame
-              src={media?.secondary}
+              {...media?.secondary}
               tone="gold"
               sizes="(max-width: 1024px) 46vw, 22vw"
               className={cn(

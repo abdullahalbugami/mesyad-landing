@@ -4,6 +4,7 @@ import { Frame } from '@/components/ui/Frame';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
 import { cn } from '@/lib/cn';
+import { media, pick } from '@/content/media';
 import type { Dict, ServiceCard } from '@/content/types';
 
 /*
@@ -62,6 +63,7 @@ function ServiceBlock({ card, flip, index }: { card: ServiceCard; flip: boolean;
             {COLLAGE.map((position, i) => (
               <Frame
                 key={position}
+                {...pick(media.services[index], i)}
                 tone={i % 2 === 0 ? 'ivory' : 'gold'}
                 sizes="(max-width: 1024px) 45vw, 22vw"
                 className={cn('absolute border-4 border-ivory-card', position)}

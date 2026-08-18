@@ -1,6 +1,7 @@
 import { Frame } from '@/components/ui/Frame';
 import { Reveal } from '@/components/ui/Reveal';
 import { SectionHeading } from '@/components/ui/SectionHeading';
+import { media, pick } from '@/content/media';
 import type { Dict } from '@/content/types';
 
 /*
@@ -37,9 +38,15 @@ export function Audiences({ dict }: { dict: Dict }) {
               {TILES.map((i) => (
                 <Frame
                   key={i}
+                  {...pick(media.audiences, i)}
                   tone={i % 3 === 1 ? 'gold' : 'ivory'}
                   sizes="(max-width: 1024px) 26vw, 13vw"
                   className="aspect-square rounded-xl border-4 border-ivory shadow-none"
+                  /* The grid is rotated, so the photograph rides along with it.
+                     Undo the rotation on the image and scale past √2 so the
+                     upright crop still covers the diamond's corners — a tilted
+                     horizon reads as a mistake, not as art direction. */
+                  imageClassName="-rotate-45 scale-150"
                 />
               ))}
             </div>

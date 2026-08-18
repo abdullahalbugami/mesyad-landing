@@ -16,6 +16,8 @@ type FrameProps = {
   sizes?: string;
   priority?: boolean;
   tone?: 'gold' | 'ivory';
+  /** Extra classes on the photograph itself — used to undo a parent rotation. */
+  imageClassName?: string;
 };
 
 const TONES = {
@@ -30,6 +32,7 @@ export function Frame({
   sizes = '(max-width: 768px) 90vw, 40vw',
   priority,
   tone = 'ivory',
+  imageClassName,
 }: FrameProps) {
   return (
     <div
@@ -40,7 +43,14 @@ export function Frame({
       )}
     >
       {src ? (
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={cn('object-cover', imageClassName)}
+        />
       ) : (
         <>
           <span

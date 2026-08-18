@@ -47,10 +47,17 @@
 
 @layer base {
   html {
-    scroll-behavior: smooth;
     /* The floating nav overlaps anchor targets; keep headings clear of it. */
     scroll-padding-top: 7rem;
   }
+
+  /*
+   * `scroll-behavior: smooth` is deliberately NOT set here. On `html` it also
+   * animates the browser's scroll restoration, so returning to the page slides
+   * visibly down the screen instead of appearing where you left it.
+   * Anchor jumps get their smoothness from SmoothAnchors instead, which only
+   * ever runs on a click the visitor made.
+   */
 
   body {
     background-color: var(--color-ivory);
