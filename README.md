@@ -9,6 +9,23 @@ npm install && npm run dev   # http://localhost:4200 → يحوّل إلى /ar �
 
 `npm run build` · `npm run typecheck`
 
+## النشر على Cloudflare Workers
+
+الموقع مجهز لـ Cloudflare Workers باستخدام vinext، لأن نموذج التواصل يحتاج
+نقطة استقبال `/api/contact`. يلزم Node.js 22.19 أو أحدث للبناء وأدوات Cloudflare.
+
+```bash
+npm ci
+npm run build:vinext
+npm run start:vinext   # معاينة محلية على http://localhost:4173
+npm run deploy:vinext  # بعد تسجيل الدخول إلى Cloudflare
+```
+
+ضع `RESEND_API_KEY` و`CONTACT_TO` و`CONTACT_FROM` ضمن أسرار Worker قبل تفعيل
+نموذج التواصل. رابط البريد الظاهر في الموقع يحتاج صندوق بريد `info@misyad.com`
+مفعلًا بشكل مستقل. عند نقل DNS إلى Cloudflare، انسخ سجلات بريد IONOS
+(MX وSPF وDKIM) أولًا حتى يبقى استقبال البريد سليمًا.
+
 ---
 
 ## الهوية — من أين جاءت القيم
@@ -67,8 +84,8 @@ npm install && npm run dev   # http://localhost:4200 → يحوّل إلى /ar �
 > **قيد الطبقة المجانية:** قبل توثيق النطاق، `onboarding@resend.dev` يرسل **فقط**
 > إلى بريد صاحب حساب Resend. فليكن حساب Resend مسجّلًا بنفس العنوان الموضوع في
 > `CONTACT_TO`، وإلا لن تصل أي رسالة.
-> بعد توثيق `mesyad.com` في Resend، غيّر `CONTACT_FROM` إلى
-> `مسياد العقارية <info@mesyad.com>` ويصبح الإرسال إلى أي عنوان.
+> بعد توثيق `misyad.com` في Resend، غيّر `CONTACT_FROM` إلى
+> `مسياد العقارية <info@misyad.com>` ويصبح الإرسال إلى أي عنوان.
 >
 > المجاني: ‏3000 رسالة/شهر · 100/يوم.
 

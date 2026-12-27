@@ -7,9 +7,9 @@
  * in the identity PDF. Confirm them before the site goes live.
  */
 export const SITE = {
-  domain: 'mesyad.com',
-  url: 'https://mesyad.com',
-  email: 'info@mesyad.com',
+  domain: 'misyad.com',
+  url: 'https://misyad.com',
+  email: 'info@misyad.com',
   /** E.164, used for tel: and wa.me links. */
   phone: '+966553670060',
   /** Pre-formatted for display; Arabic-indic digits are deliberately avoided
